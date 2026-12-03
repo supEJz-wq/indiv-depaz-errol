@@ -1,4 +1,4 @@
-package s03.discussion;
+package com.joysistvi.s03.discussion;
 
 public class dataType {
 
