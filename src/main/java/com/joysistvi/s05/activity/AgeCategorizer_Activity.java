@@ -4,7 +4,7 @@ public class AgeCategorizer_Activity {
     public static void main(String[] args) {
 
 
-        int age = 101;
+        int age = 100;
 
         if (age < 0 || age > 100){
             System.out.println("=========================================");
