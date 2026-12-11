@@ -35,6 +35,10 @@ public class StringMethods_Activity {
 
         // 7. toCharArray(): Converts "Java" into a char[] preserving original character order.
         char[] letters = "Java".toCharArray();
+        for(int x = 0; x < letters.length; x++){
+            System.out.print(letters[x]);
+        }
+        System.out.println("");
         System.out.println("toCharArray(): " + Arrays.toString(letters));
 
         // 8. String.valueOf(): Converts a double value into a String representation.
