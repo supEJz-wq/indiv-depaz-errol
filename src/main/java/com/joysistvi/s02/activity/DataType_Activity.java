@@ -19,15 +19,15 @@ public class DataType_Activity {
         System.out.println("=========================================");
         System.out.println("              ACTIVITY 1 ");
         System.out.println("=========================================");
-        System.out.println("Student Name: " + fname + lname);
-        System.out.println("Section: " + section);
-        System.out.println("Student Age: " + age);
-        System.out.println("Year Level: " + yrLevel);
-        System.out.println("Enrollment Count: " + Ecount);
-        System.out.println("World Population: " + populations);
-        System.out.println("Body Temperature: " + temp);
-        System.out.println("Exact Pi: " + pi);
-        System.out.println("pogibako: " + isPogi);
+        System.out.println("Student Name:(String) " + fname + lname);
+        System.out.println("Section: (char) " + section);
+        System.out.println("Student Age:(byte) " + age);
+        System.out.println("Year Level: (short) " + yrLevel);
+        System.out.println("Enrollment Count:(int)  " + Ecount);
+        System.out.println("World Population:(long) " + populations);
+        System.out.println("Body Temperature:(float) " + temp);
+        System.out.println("Exact Pi: (double)" + pi);
+        System.out.println("pogibako: (boolean) " + isPogi);
         System.out.println("=========================================");
 
 
