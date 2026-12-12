@@ -1,4 +1,4 @@
-package com.joysistvi.s01.discussion;
+package com.joysistvi.s01.activity;
 import java.util.Scanner;
 public class SampleCode {
 
