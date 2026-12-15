@@ -4,7 +4,7 @@ public class Main {
 
     public static void main(String[] args) {
 
-        BallPen ballpen = new BallPen("Panda", "Black", 20.0, 1.0 );
+        Ballpen ballpen = new Ballpen("Panda", "Black", 20.0, 1.0 );
         Marker marker = new Marker("HmB" , "Red" , 35.0,true);
         Pencil pencil = new Pencil("Monggo", "Black", 10.0,"2b");
 

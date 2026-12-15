@@ -1,10 +1,10 @@
 package com.joysistvi.s14.activity;
 
-public class BallPen extends Pen{
+public class Ballpen extends Pen{
 
     double pointSize;
 
-    public BallPen(String brand ,  String color , double weightInGrams , double pointSize){
+    public Ballpen(String brand , String color , double weightInGrams , double pointSize){
         super(brand, color, weightInGrams);
         this.pointSize = pointSize;
     }
