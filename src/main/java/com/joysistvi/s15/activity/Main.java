@@ -16,7 +16,7 @@ public class Main {
 
         Pen pen = new Pen("Generic", "Blue" , 18.0);
         Ballpen ballpen = new Ballpen("Pilot", "Black", 20.0, 1.0 );
-        Marker marker = new Marker("HmB" , "Red" , 35.0,true);
+        Marker marker = new Marker("Pentel" , "Red" , 35.0,true);
         Pencil pencil = new Pencil("Monggo", "Black", 10.0,"2b");
         Pen writingDemo = new Ballpen("Pilot" , "Black", 20.0,1.0);
 

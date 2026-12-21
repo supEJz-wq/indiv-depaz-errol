@@ -42,7 +42,7 @@ public class Ballpen extends Pen implements Refillable,Clickable {
 
     @Override
     public void click() {
-        System.out.println(CLICK_SOUND + "The ballpen tip comes out.");
+        System.out.println(CLICK_SOUND + " The ballpen tip comes out.");
     }
 
     @Override

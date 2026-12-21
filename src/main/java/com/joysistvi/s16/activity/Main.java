@@ -16,7 +16,7 @@ public class Main {
 
     public static void testRefillable(Refillable refillable){
         refillable.refill();
-        System.out.println("Max refills: " + Refillable.MAX_REFILLS);
+        System.out.println("Maximum refills: " + Refillable.MAX_REFILLS);
     }
 
     public static void testClickable (Clickable clickable){

@@ -2,7 +2,7 @@ package com.joysistvi.s16.activity;
 
 import com.joysistvi.s16.activity.Pen;
 
-public class Pencil extends Pen implements Refillable,Clickable  {
+public class Pencil extends Pen implements Refillable  {
 
         private String hardness;
 
@@ -39,13 +39,8 @@ public class Pencil extends Pen implements Refillable,Clickable  {
         }
 
         @Override
-        public void click() {
-            System.out.println("Clicking the ballpen.");
-        }
-
-        @Override
         public void prepareToWrite() {
-            System.out.println("Clicking the ballpen to extend the tip.");
+            System.out.println("Sharpening the pencil.");
         }
 
 

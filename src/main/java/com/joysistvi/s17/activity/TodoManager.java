@@ -41,9 +41,9 @@ public class TodoManager {
         }
     }
 
-    public static void viewTask(){
+    public static void viewTasks(){
         if(tasks.isEmpty()){
-            System.out.println("No task yet.");
+            System.out.println("No tasks available. The task list is empty.");
             return;
         }
         for (int i = 0; i < tasks.size(); i++){
@@ -51,9 +51,13 @@ public class TodoManager {
         }
     }
 
+    public static void viewTask(){
+        viewTasks();
+    }
+
     public static void updateTask(){
         if(tasks.isEmpty()){
-            System.out.println("No task yet.");
+            System.out.println("No tasks available. The task list is empty.");
             return;
         }
 
@@ -76,7 +80,7 @@ public class TodoManager {
 
     public static void removeTask(){
         if(tasks.isEmpty()){
-            System.out.println("No task yet.");
+            System.out.println("No tasks available. The task list is empty.");
             return;
         }
         int tasknumber = getInput("Enter task number to remove: ");
@@ -90,9 +94,13 @@ public class TodoManager {
         }
     }
 
-    public static void clearTask(){
+    public static void clearTasks(){
         tasks.clear();
         System.out.println("All task cleared");
+    }
+
+    public static void clearTask(){
+        clearTasks();
     }
 
     public static void main(String[] args) {
@@ -104,12 +112,12 @@ public class TodoManager {
 
             switch (choice){
                 case 1 -> addTask();
-                case 2 -> viewTask();
+                case 2 -> viewTasks();
                 case 3 -> updateTask();
                 case 4 -> removeTask();
-                case 5 -> clearTask();
+                case 5 -> clearTasks();
                 case 0 -> System.out.println("Exiting Todo Manager. Goodbye!");
-                default -> System.out.println("Invalid option. Please try again.");
+                default -> System.out.println("Invalid choice. Please try again.");
             }
         } while (choice != 0);
             scanner.close();

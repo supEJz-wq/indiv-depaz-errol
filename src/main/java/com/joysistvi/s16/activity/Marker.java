@@ -2,7 +2,7 @@ package com.joysistvi.s16.activity;
 
 import com.joysistvi.s16.activity.Pen;
 
-public class Marker extends Pen implements Refillable,Clickable  {
+public class Marker extends Pen implements Refillable  {
 
     private  boolean permanent;
 
@@ -39,13 +39,8 @@ public class Marker extends Pen implements Refillable,Clickable  {
     }
 
     @Override
-    public void click() {
-        System.out.println("Removing the marker cap.");
-    }
-
-    @Override
     public void prepareToWrite() {
-        System.out.println("Sharpening the pencil.");
+        System.out.println("Removing the marker cap.");
     }
 
 
