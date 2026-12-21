@@ -2,7 +2,7 @@ package com.joysistvi.s14.activity;
 
 public class Ballpen extends Pen{
 
-    double pointSize;
+    private double pointSize;
 
     public Ballpen(String brand , String color , double weightInGrams , double pointSize){
         super(brand, color, weightInGrams);

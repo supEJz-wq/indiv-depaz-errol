@@ -9,7 +9,7 @@ public class Marker extends  Pen{
             setPermanent(permanent);
     }
 
-    public boolean Ispermanent(){
+    public boolean isPermanent(){
         return permanent;
     }
 

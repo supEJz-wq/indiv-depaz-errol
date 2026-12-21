@@ -1,0 +1,90 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 6 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+6 0 obj
+<< /Length 2672 >>
+stream
+BT
+/F2 18 Tf 1 0 0 1 50 770 Tm (Recording Studio Database Design) Tj
+/F1 11 Tf 1 0 0 1 50 747 Tm (Database name: recording_studio_db \(exported as studio_db.sql\)) Tj
+/F2 13 Tf 1 0 0 1 50 719 Tm (TABLE: artists) Tj
+/F1 10 Tf 1 0 0 1 50 701 Tm (  id            INT           PRIMARY KEY, AUTO_INCREMENT) Tj
+/F1 10 Tf 1 0 0 1 50 686 Tm (  name          VARCHAR\(100\)  NOT NULL) Tj
+/F1 10 Tf 1 0 0 1 50 671 Tm (  is_archived   TINYINT\(1\)    NOT NULL DEFAULT 0  \(0=active, 1=archived\)) Tj
+/F2 13 Tf 1 0 0 1 50 644 Tm (TABLE: albums) Tj
+/F1 10 Tf 1 0 0 1 50 626 Tm (  id            INT           PRIMARY KEY, AUTO_INCREMENT) Tj
+/F1 10 Tf 1 0 0 1 50 611 Tm (  name          VARCHAR\(100\)  NOT NULL) Tj
+/F1 10 Tf 1 0 0 1 50 596 Tm (  year          INT           NOT NULL) Tj
+/F1 10 Tf 1 0 0 1 50 581 Tm (  artist_id     INT           NOT NULL, FOREIGN KEY -> artists.id) Tj
+/F1 10 Tf 1 0 0 1 50 566 Tm (  is_archived   TINYINT\(1\)    NOT NULL DEFAULT 0  \(0=active, 1=archived\)) Tj
+/F2 13 Tf 1 0 0 1 50 539 Tm (TABLE: songs) Tj
+/F1 10 Tf 1 0 0 1 50 521 Tm (  id            INT           PRIMARY KEY, AUTO_INCREMENT) Tj
+/F1 10 Tf 1 0 0 1 50 506 Tm (  title         VARCHAR\(150\)  NOT NULL) Tj
+/F1 10 Tf 1 0 0 1 50 491 Tm (  genre         VARCHAR\(50\)   NOT NULL) Tj
+/F1 10 Tf 1 0 0 1 50 476 Tm (  length        VARCHAR\(10\)   NOT NULL   \(stored as text, e.g. 3:45\)) Tj
+/F1 10 Tf 1 0 0 1 50 461 Tm (  album_id      INT           NOT NULL, FOREIGN KEY -> albums.id) Tj
+/F1 10 Tf 1 0 0 1 50 446 Tm (  is_archived   TINYINT\(1\)    NOT NULL DEFAULT 0  \(0=active, 1=archived\)) Tj
+/F2 13 Tf 1 0 0 1 50 419 Tm (TABLE: users) Tj
+/F1 10 Tf 1 0 0 1 50 401 Tm (  id            INT           PRIMARY KEY, AUTO_INCREMENT) Tj
+/F1 10 Tf 1 0 0 1 50 386 Tm (  username      VARCHAR\(50\)   NOT NULL, UNIQUE) Tj
+/F1 10 Tf 1 0 0 1 50 371 Tm (  password      VARCHAR\(255\)  NOT NULL) Tj
+/F1 10 Tf 1 0 0 1 50 356 Tm (  email         VARCHAR\(100\)  NOT NULL) Tj
+/F1 10 Tf 1 0 0 1 50 341 Tm (  role          VARCHAR\(10\)   NOT NULL DEFAULT USER) Tj
+/F1 10 Tf 1 0 0 1 50 326 Tm (  created_at    TIMESTAMP     NOT NULL DEFAULT current_timestamp\(\)) Tj
+/F2 13 Tf 1 0 0 1 50 299 Tm (TABLE: playlists) Tj
+/F1 10 Tf 1 0 0 1 50 281 Tm (  id            INT           PRIMARY KEY, AUTO_INCREMENT) Tj
+/F1 10 Tf 1 0 0 1 50 266 Tm (  name          VARCHAR\(100\)  NOT NULL) Tj
+/F1 10 Tf 1 0 0 1 50 251 Tm (  date_created  TIMESTAMP     NOT NULL DEFAULT current_timestamp\(\)) Tj
+/F1 10 Tf 1 0 0 1 50 236 Tm (  user_id       INT           NOT NULL, UNIQUE, FOREIGN KEY -> users.id) Tj
+/F1 10 Tf 1 0 0 1 50 221 Tm (  is_archived   TINYINT\(1\)    NOT NULL DEFAULT 0  \(0=active, 1=archived\)) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 8 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+8 0 obj
+<< /Length 773 >>
+stream
+BT
+/F2 13 Tf 1 0 0 1 50 770 Tm (RELATIONSHIPS) Tj
+/F1 10 Tf 1 0 0 1 50 752 Tm (  One artist has many albums        \(albums.artist_id -> artists.id\)) Tj
+/F1 10 Tf 1 0 0 1 50 737 Tm (  One album has many songs          \(songs.album_id -> albums.id\)) Tj
+/F1 10 Tf 1 0 0 1 50 722 Tm (  One user owns playlists           \(playlists.user_id -> users.id\)) Tj
+/F2 13 Tf 1 0 0 1 50 695 Tm (NOTES) Tj
+/F1 10 Tf 1 0 0 1 50 677 Tm (  - Archive/restore uses the is_archived flag \(soft delete\).) Tj
+/F1 10 Tf 1 0 0 1 50 662 Tm (  - Active list: is_archived = 0. Archived list: is_archived = 1.) Tj
+/F1 10 Tf 1 0 0 1 50 647 Tm (  - Album and Song listings JOIN their parent table to display) Tj
+/F1 10 Tf 1 0 0 1 50 632 Tm (    the artist name / album name beside each row.) Tj
+ET
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000000266 00000 n 
+0000000402 00000 n 
+0000003126 00000 n 
+0000003262 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+4086
+%%EOF

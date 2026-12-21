@@ -101,15 +101,15 @@ public class Main {
 
     // --- Albums ---
 
-    static void viewAllAlbums() {
+    public static void viewAllAlbums() {
         String query = "SELECT albums.id, albums.name, albums.year, artists.name AS artist_name "
                 + "FROM albums "
                 + "JOIN artists ON albums.artist_id = artists.id "
                 + "WHERE albums.is_archived = 0";
 
         try (Connection conn = connect();
-             Statement stmnt = conn.createStatement();
-             ResultSet res = stmnt.executeQuery(query)) {
+             PreparedStatement prep = conn.prepareStatement(query);
+             ResultSet res = prep.executeQuery()) {
 
             if (!res.isBeforeFirst()) {
                 System.out.println("\nNo active albums found.");
@@ -292,7 +292,7 @@ public class Main {
 
     // --- Songs ---
 
-    static void viewAllSongs() {
+    public static void viewAllSongs() {
         String query = "SELECT songs.id, songs.title, songs.genre, songs.length, "
                 + "songs.is_archived, albums.name AS album_name "
                 + "FROM songs "
@@ -300,8 +300,8 @@ public class Main {
                 + "WHERE songs.is_archived = 0";
 
         try (Connection conn = connect();
-             Statement stmnt = conn.createStatement();
-             ResultSet res = stmnt.executeQuery(query)) {
+             PreparedStatement prep = conn.prepareStatement(query);
+             ResultSet res = prep.executeQuery()) {
 
             if (!res.isBeforeFirst()) {
                 System.out.println("\nNo active songs found.");

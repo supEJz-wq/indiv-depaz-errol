@@ -23,7 +23,7 @@ public class Pen {
     }
 
 
-    public String getcolor (){
+    public String getColor(){
         return color;
     }
 

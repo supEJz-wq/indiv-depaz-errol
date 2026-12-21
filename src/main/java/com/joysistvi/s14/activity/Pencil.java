@@ -13,7 +13,7 @@ public class Pencil extends Pen{
             return hardness;
         }
 
-        public void setHardness(){
+        public void setHardness(String hardness){
             if(hardness != null && !hardness.isBlank()){
                 this.hardness = hardness;
             }

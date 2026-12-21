@@ -1,12 +1,14 @@
-package com.joysistvi.s15.activity;
+package com.joysistvi.s16.activity;
 
-import com.joysistvi.s15.activity.Pen;
+import com.joysistvi.s16.activity.Pen;
 
-public class BallPen extends Pen {
+import java.sql.Ref;
+
+public class Ballpen extends Pen implements Refillable,Clickable {
 
     double pointSize;
 
-    public BallPen(String brand , String color , double weightInGrams , double pointSize){
+    public Ballpen(String brand , String color , double weightInGrams , double pointSize){
         super(brand, color, weightInGrams);
         this.pointSize = pointSize;
     }
@@ -34,12 +36,30 @@ public class BallPen extends Pen {
     }
 
     @Override
-        public void refill(){
+    public void refill() {
         System.out.println("Replacing the ballpen ink refill.");
     }
 
     @Override
-    public void prepareToWrite(){
+    public void click() {
+        System.out.println(CLICK_SOUND + "The ballpen tip comes out.");
+    }
+
+    @Override
+    public void prepareToWrite() {
         System.out.println("Clicking the ballpen to extend the tip.");
     }
+    
+
+
+
+
+
+
+
+
+
 }
+
+
+

@@ -1,4 +1,4 @@
-package com.joysistvi.S17.activity;
+package com.joysistvi.s17.activity;
 import java.util.ArrayList;
 import java.util.Scanner;
 
@@ -48,7 +48,6 @@ public class TodoManager {
         }
         for (int i = 0; i < tasks.size(); i++){
             System.out.println((i + 1) + ". " + tasks.get(i));
-            return;
         }
     }
 

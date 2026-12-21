@@ -1,6 +1,6 @@
 package com.joysistvi.s16.activity;
 
-import com.joysistvi.s16.activity.BallPen;
+import com.joysistvi.s16.activity.Ballpen;
 import com.joysistvi.s16.activity.Marker;
 import com.joysistvi.s16.activity.Pen;
 import com.joysistvi.s16.activity.Pencil;
@@ -26,10 +26,10 @@ public class Main {
     public static void main(String[] args) {
 
         //Pen pen = new Pen("Generic", "Blue" , 18.0);
-        BallPen ballpen = new BallPen("Pilot", "Black", 20.0, 1.0 );
+        Ballpen ballpen = new Ballpen("Pilot", "Black", 20.0, 1.0 );
         Marker marker = new Marker("Pentel" , "Red" , 35.0,true);
         Pencil pencil = new Pencil("Monggo", "Yellow", 10.0,"2B");
-        Pen writingDemo = new BallPen("Pilot" , "Black", 20.0,1.0);
+        Pen writingDemo = new Ballpen("Pilot" , "Black", 20.0,1.0);
 
 
         //System.out.println("=== Pen ===");
