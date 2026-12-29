@@ -166,18 +166,18 @@ public class AlbumRepositoryImpl implements AlbumRepository {
 
             prep.setString(1, "%" + keyword + "%");
 
-            ResultSet rs = prep.executeQuery();
-            while (rs.next()) {
-                albums.add(new Album(
-                        rs.getInt("id"),
-                        rs.getString("name"),
-                        rs.getInt("year"),
-                        rs.getInt("artist_id"),
-                        rs.getString("artist_name"),
-                        rs.getInt("is_archived") == 1
-                ));
+            try (ResultSet rs = prep.executeQuery()) {
+                while (rs.next()) {
+                    albums.add(new Album(
+                            rs.getInt("id"),
+                            rs.getString("name"),
+                            rs.getInt("year"),
+                            rs.getInt("artist_id"),
+                            rs.getString("artist_name"),
+                            rs.getInt("is_archived") == 1
+                    ));
+                }
             }
-            rs.close();
         } catch (SQLException e) {
             System.out.println("Repository Error (searchByName): " + e.getMessage());
         }
@@ -196,20 +196,18 @@ public class AlbumRepositoryImpl implements AlbumRepository {
 
             prep.setInt(1, id);
 
-            ResultSet rs = prep.executeQuery();
-            if (rs.next()) {
-                Album album = new Album(
-                        rs.getInt("id"),
-                        rs.getString("name"),
-                        rs.getInt("year"),
-                        rs.getInt("artist_id"),
-                        rs.getString("artist_name"),
-                        rs.getInt("is_archived") == 1
-                );
-                rs.close();
-                return album;
+            try (ResultSet rs = prep.executeQuery()) {
+                if (rs.next()) {
+                    return new Album(
+                            rs.getInt("id"),
+                            rs.getString("name"),
+                            rs.getInt("year"),
+                            rs.getInt("artist_id"),
+                            rs.getString("artist_name"),
+                            rs.getInt("is_archived") == 1
+                    );
+                }
             }
-            rs.close();
         } catch (SQLException e) {
             System.out.println("Repository Error (findById): " + e.getMessage());
         }

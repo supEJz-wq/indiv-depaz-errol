@@ -16,12 +16,6 @@ public class SongServiceImpl implements SongService {
         this.albumRepository = albumRepository;
     }
 
-    // used if only the song repository is given
-    public SongServiceImpl(SongRepository songRepository) {
-        this.songRepository = songRepository;
-        this.albumRepository = null;
-    }
-
     @Override
     public List<Song> getAllActiveSongs() {
         return songRepository.findAllActive();
@@ -59,7 +53,7 @@ public class SongServiceImpl implements SongService {
             System.out.println("Validation Error: Album ID must be greater than 0.");
             return false;
         }
-        if (albumRepository != null && albumRepository.findById(albumId) == null) {
+        if (albumRepository.findById(albumId) == null) {
             System.out.println("Validation Error: Album ID " + albumId + " does not exist.");
             return false;
         }
@@ -89,7 +83,7 @@ public class SongServiceImpl implements SongService {
             System.out.println("Validation Error: Album ID must be greater than 0.");
             return false;
         }
-        if (albumRepository != null && albumRepository.findById(albumId) == null) {
+        if (albumRepository.findById(albumId) == null) {
             System.out.println("Validation Error: Album ID " + albumId + " does not exist.");
             return false;
         }

@@ -170,19 +170,19 @@ public class SongRepositoryImpl implements SongRepository {
 
             prep.setString(1, "%" + keyword + "%");
 
-            ResultSet rs = prep.executeQuery();
-            while (rs.next()) {
-                songs.add(new Song(
-                        rs.getInt("id"),
-                        rs.getString("title"),
-                        rs.getString("genre"),
-                        rs.getString("length"),
-                        rs.getInt("album_id"),
-                        rs.getString("album_name"),
-                        rs.getInt("is_archived") == 1
-                ));
+            try (ResultSet rs = prep.executeQuery()) {
+                while (rs.next()) {
+                    songs.add(new Song(
+                            rs.getInt("id"),
+                            rs.getString("title"),
+                            rs.getString("genre"),
+                            rs.getString("length"),
+                            rs.getInt("album_id"),
+                            rs.getString("album_name"),
+                            rs.getInt("is_archived") == 1
+                    ));
+                }
             }
-            rs.close();
         } catch (SQLException e) {
             System.out.println("Repository Error (searchByTitle): " + e.getMessage());
         }
@@ -201,21 +201,19 @@ public class SongRepositoryImpl implements SongRepository {
 
             prep.setInt(1, id);
 
-            ResultSet rs = prep.executeQuery();
-            if (rs.next()) {
-                Song song = new Song(
-                        rs.getInt("id"),
-                        rs.getString("title"),
-                        rs.getString("genre"),
-                        rs.getString("length"),
-                        rs.getInt("album_id"),
-                        rs.getString("album_name"),
-                        rs.getInt("is_archived") == 1
-                );
-                rs.close();
-                return song;
+            try (ResultSet rs = prep.executeQuery()) {
+                if (rs.next()) {
+                    return new Song(
+                            rs.getInt("id"),
+                            rs.getString("title"),
+                            rs.getString("genre"),
+                            rs.getString("length"),
+                            rs.getInt("album_id"),
+                            rs.getString("album_name"),
+                            rs.getInt("is_archived") == 1
+                    );
+                }
             }
-            rs.close();
         } catch (SQLException e) {
             System.out.println("Repository Error (findById): " + e.getMessage());
         }

@@ -25,17 +25,17 @@ import java.util.Scanner;
 
 public class App {
 
-    private final SongView songView;
     private final ArtistView artistView;
     private final AlbumView albumView;
+    private final SongView songView;
     private final PlaylistView playlistView;
     private final Scanner scanner;
 
-    public App(SongView songView, ArtistView artistView, AlbumView albumView,
+    public App(ArtistView artistView, AlbumView albumView, SongView songView,
                PlaylistView playlistView, Scanner scanner) {
-        this.songView = songView;
         this.artistView = artistView;
         this.albumView = albumView;
+        this.songView = songView;
         this.playlistView = playlistView;
         this.scanner = scanner;
     }
@@ -64,7 +64,7 @@ public class App {
         PlaylistService playlistService = new PlaylistServiceImpl(playlistRepository);
         PlaylistView playlistView = new PlaylistView(playlistService, scanner);
 
-        App app = new App(songView, artistView, albumView, playlistView, scanner);
+        App app = new App(artistView, albumView, songView, playlistView, scanner);
         app.dashboard();
 
         System.out.println("Exit. Goodbye!");
@@ -74,20 +74,18 @@ public class App {
     private void dashboard() {
         while (true) {
             System.out.println("\n=== RECORDING APP DASHBOARD ===");
-            System.out.println("1. Song Management");
-            System.out.println("2. Artist Management");
-            System.out.println("3. Album Management");
+            System.out.println("1. Artist Management");
+            System.out.println("2. Album Management");
+            System.out.println("3. Song Management");
             System.out.println("4. Playlist Management");
-            System.out.println("5. Users Management");
-            System.out.println("0. Back");
+            System.out.println("0. Exit");
 
             int choice = promptForInt("Choice: ");
             switch (choice) {
-                case 1 -> songView.handleMenu();
-                case 2 -> artistView.handleMenu();
-                case 3 -> albumView.handleMenu();
+                case 1 -> artistView.handleMenu();
+                case 2 -> albumView.handleMenu();
+                case 3 -> songView.handleMenu();
                 case 4 -> playlistView.handleMenu();
-                case 5 -> System.out.println("Users Management is not yet added in this project.");
                 case 0 -> {
                     return;
                 }
