@@ -1,5 +1,6 @@
 package com.joysistvi.recordingapp.cliview;
 
+import com.joysistvi.recordingapp.config.ConsoleUtil;
 import com.joysistvi.recordingapp.model.Album;
 import com.joysistvi.recordingapp.service.AlbumService;
 import java.util.List;
@@ -17,6 +18,7 @@ public class AlbumView {
 
     public void handleMenu() {
         while (true) {
+            ConsoleUtil.clearScreen();
             System.out.println("\n=== ALBUM MANAGEMENT ===");
             System.out.println("1. View All Active Albums");
             System.out.println("2. Create Album");

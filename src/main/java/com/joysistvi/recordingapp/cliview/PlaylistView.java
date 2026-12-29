@@ -1,5 +1,6 @@
 package com.joysistvi.recordingapp.cliview;
 
+import com.joysistvi.recordingapp.config.ConsoleUtil;
 import com.joysistvi.recordingapp.model.Playlist;
 import com.joysistvi.recordingapp.service.PlaylistService;
 import java.util.List;
@@ -17,6 +18,7 @@ public class PlaylistView {
 
     public void handleMenu() {
         while (true) {
+            ConsoleUtil.clearScreen();
             System.out.println("\n=== PLAYLIST MANAGEMENT ===");
             System.out.println("1. View All Active Playlists");
             System.out.println("2. Create Playlist");

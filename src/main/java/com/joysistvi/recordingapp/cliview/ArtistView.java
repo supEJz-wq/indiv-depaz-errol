@@ -1,4 +1,5 @@
 package com.joysistvi.recordingapp.cliview;
+import com.joysistvi.recordingapp.config.ConsoleUtil;
 import com.joysistvi.recordingapp.model.Artist;
 import com.joysistvi.recordingapp.service.ArtistService;
 import java.util.List;
@@ -16,6 +17,7 @@ public class ArtistView {
 
     public void handleMenu() {
         while (true) {
+            ConsoleUtil.clearScreen();
             System.out.println("\n=== ARTIST MANAGEMENT ===");
             System.out.println("1. View All Active Artists");
             System.out.println("2. Create Artist");

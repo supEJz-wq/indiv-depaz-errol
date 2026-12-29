@@ -1,5 +1,6 @@
 package com.joysistvi.recordingapp.cliview;
 
+import com.joysistvi.recordingapp.config.ConsoleUtil;
 import com.joysistvi.recordingapp.model.Song;
 import com.joysistvi.recordingapp.service.SongService;
 import java.util.List;
@@ -17,6 +18,7 @@ public class SongView {
 
     public void handleMenu() {
         while (true) {
+            ConsoleUtil.clearScreen();
             System.out.println("\n=== SONG MANAGEMENT ===");
             System.out.println("1. View All Active Songs");
             System.out.println("2. Create Song");
