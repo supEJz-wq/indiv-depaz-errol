@@ -3,8 +3,8 @@ import java.util.List;
 import com.joysistvi.recordingapp.model.Playlist;
 
 public interface PlaylistRepository {
-    List<Playlist> findALlActive();
-    List<Playlist> findALlArchived();
+    List<Playlist> findAllActive();
+    List<Playlist> findAllArchived();
     boolean save(Playlist playlist);
     boolean update(Playlist playlist);
     boolean deleteById(int id);

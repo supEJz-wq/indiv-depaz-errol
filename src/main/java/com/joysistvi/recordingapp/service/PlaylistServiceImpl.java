@@ -1,5 +1,4 @@
 package com.joysistvi.recordingapp.service;
-import com.joysistvi.recordingapp.model.Artist;
 import com.joysistvi.recordingapp.model.Playlist;
 import com.joysistvi.recordingapp.repository.PlaylistRepository;
 import java.util.ArrayList;
@@ -16,12 +15,12 @@ public class PlaylistServiceImpl implements  PlaylistService {
 
     @Override
     public List<Playlist> getAllActivePlaylists() {
-        return playlistRepository.findALlActive();
+        return playlistRepository.findAllActive();
     }
 
     @Override
     public List<Playlist> getAllArchivedPlaylists() {
-        return playlistRepository.findALlArchived();
+        return playlistRepository.findAllArchived();
     }
 
     @Override

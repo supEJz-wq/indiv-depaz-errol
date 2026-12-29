@@ -74,18 +74,20 @@ public class App {
     private void dashboard() {
         while (true) {
             System.out.println("\n=== RECORDING APP DASHBOARD ===");
-            System.out.println("1. Artist Management");
-            System.out.println("2. Album Management");
-            System.out.println("3. Song Management");
+            System.out.println("1. Song Management");
+            System.out.println("2. Artist Management");
+            System.out.println("3. Album Management");
             System.out.println("4. Playlist Management");
-            System.out.println("0. Exit");
+            System.out.println("5. Users Management");
+            System.out.println("0. Back");
 
             int choice = promptForInt("Choice: ");
             switch (choice) {
-                case 1 -> artistView.handleMenu();
-                case 2 -> albumView.handleMenu();
-                case 3 -> songView.handleMenu();
+                case 1 -> songView.handleMenu();
+                case 2 -> artistView.handleMenu();
+                case 3 -> albumView.handleMenu();
                 case 4 -> playlistView.handleMenu();
+                case 5 -> System.out.println("Users Management is not yet added in this project.");
                 case 0 -> {
                     return;
                 }

@@ -18,7 +18,7 @@ public class PlaylistRepositoryImpl implements PlaylistRepository {
     }
 
     @Override
-    public List<Playlist> findALlActive() {
+    public List<Playlist> findAllActive() {
         List<Playlist> playlists = new ArrayList<>();
         String query = "SELECT p.id, p.name, p.user_id, p.is_archived, "
                 + "u.username FROM playlists p "
@@ -45,7 +45,7 @@ public class PlaylistRepositoryImpl implements PlaylistRepository {
     }
 
     @Override
-    public List<Playlist> findALlArchived() {
+    public List<Playlist> findAllArchived() {
         List<Playlist> playlists = new ArrayList<>();
         String query = "SELECT p.id, p.name, p.user_id, p.is_archived, "
                 + "u.username FROM playlists p "

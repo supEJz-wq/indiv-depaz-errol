@@ -71,11 +71,6 @@ public class PlaylistView {
         printPlaylistTable("\n----- Active Playlists -----", playlistService.getAllActivePlaylists(), "No active playlists found.");
     }
 
-    // kept name from the first draft of this file
-    public void displayAllPlaylist() {
-        displayAllPlaylists();
-    }
-
     public void displayArchivedPlaylists() {
         printPlaylistTable("\n----- Archived Playlists -----", playlistService.getAllArchivedPlaylists(), "No archived playlists found.");
     }
