@@ -37,3 +37,8 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+### Generated IntelliJ output inside src ###
+out/
+*.class
+src/main/java/com/joysistvi/.idea/
